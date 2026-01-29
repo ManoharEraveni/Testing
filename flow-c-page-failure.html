@@ -1,0 +1,126 @@
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registration System — Demo</title>
+
+  <!-- Link to external CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Registration Form — Demo</h1>
+        <p class="lead">Client-side validations, dynamic country/state/city dropdowns, password strength meter, and submit-lock until valid.</p>
+      </div>
+      <div><span class="chip">Frugal Testing — Project</span></div>
+    </div>
+
+    <div class="notice">
+      Tip: The submit button remains disabled until all required fields are valid. Disposable email domains are rejected.
+    </div>
+
+    <form id="regForm" novalidate="">
+      <div class="grid">
+        <div class="field">
+          <label for="firstName">First Name *</label>
+          <input id="firstName" name="firstName" type="text" required="">
+          <div class="error-msg" id="firstNameError" style="display:none"></div>
+        </div>
+
+        <div class="field">
+          <label for="lastName">Last Name *</label>
+          <input id="lastName" name="lastName" type="text" required="">
+          <div class="error-msg" id="lastNameError" style="display:none"></div>
+        </div>
+
+        <div class="field full">
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required="" class="error">
+          <div class="small">No disposable emails (e.g., tempmail.com)</div>
+          <div class="error-msg" id="emailError" style="display: block;">Enter a valid email</div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number *</label>
+          <input id="phone" name="phone" type="text" placeholder="+91 9876543210" required="" class="error">
+          <div class="error-msg" id="phoneError" style="display: block;">Phone must include a valid country code and digits (e.g. +91 9876543210)</div>
+        </div>
+
+        <div class="field">
+          <label for="age">Age</label>
+          <input id="age" name="age" type="text" inputmode="numeric" placeholder="Optional">
+        </div>
+
+        <div class="field">
+          <label>Gender *</label>
+          <div class="row">
+            <label><input name="gender" value="Male" type="radio"> Male</label>
+            <label><input name="gender" value="Female" type="radio"> Female</label>
+            <label><input name="gender" value="Other" type="radio"> Other</label>
+          </div>
+          <div class="error-msg" id="genderError" style="display: block;">Please select a gender</div>
+        </div>
+
+        <div class="field full">
+          <label for="address">Address</label>
+          <textarea id="address" rows="2" placeholder="Optional"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="country">Country *</label>
+          <select id="country" required="">
+            <option value="">-- Select Country --</option>
+          <option value="Australia">Australia</option><option value="Brazil">Brazil</option><option value="Canada">Canada</option><option value="China">China</option><option value="France">France</option><option value="Germany">Germany</option><option value="India">India</option><option value="Japan">Japan</option><option value="South Africa">South Africa</option><option value="United Kingdom">United Kingdom</option><option value="United States">United States</option></select>
+          <div class="error-msg" id="countryError" style="display:none"></div>
+        </div>
+
+        <div class="field">
+          <label for="state">State *</label>
+          <select id="state" required=""><option value="">-- Select State --</option><option value="New South Wales">New South Wales</option><option value="Victoria">Victoria</option><option value="Queensland">Queensland</option></select>
+          <div class="error-msg" id="stateError" style="display:none"></div>
+        </div>
+
+        <div class="field">
+          <label for="city">City *</label>
+          <select id="city" required=""><option value="">-- Select City --</option><option value="Sydney">Sydney</option><option value="Newcastle">Newcastle</option></select>
+          <div class="error-msg" id="cityError" style="display:none"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password *</label>
+          <input id="password" name="password" type="password" required="" class="">
+          <div class="meter"><i id="meterBar" style="width: 100%; background: rgb(16, 185, 129);"></i></div>
+          <div class="meter-text">Password strength: <strong id="strength">Very Strong</strong></div>
+          <div class="error-msg" id="passwordError" style="display: none;"></div>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm Password *</label>
+          <input id="confirmPassword" name="confirmPassword" type="password" required="" class="error">
+          <div class="error-msg" id="confirmError" style="display:none"></div>
+        </div>
+
+        <div class="field full">
+          <label><input id="terms" type="checkbox"> I agree to the Terms &amp; Conditions *</label>
+          <div class="error-msg" id="termsError" style="display: block;">You must accept terms</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="submitBtn" class="btn" type="button" disabled="">Submit</button>
+        <div id="status" class="small"></div>
+      </div>
+
+      <div id="finalMessage" style="margin-top:18px;display:none"></div>
+    </form>
+
+    <hr>
+    <div class="small">Developer Notes: This demo validates required fields, checks disposable email domains, enforces phone starting with +countryCode when country selected, updates state/city on country change, and uses JS-only storage to simulate submission.</div>
+  </div>
+
+  <!-- Link to external JS file -->
+  <script src="script.js"></script>
+
+
+</body></html>
